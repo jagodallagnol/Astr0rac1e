@@ -1,6 +1,8 @@
 import { initUI, renderSignals, renderAstroData } from './ui.js';
 import { fetchAstro, signWithXaman } from './astro-client.js';
 import { setupNavigation, setupConnectWallet } from './nav.js';
+import { fetchMarketPrices, runBacktest } from './market-client.js';
+import { renderMarketData, renderBacktestResults, initMarketUI } from './market-ui.js';
 
 // App state
 export const appState = {
@@ -14,24 +16,34 @@ export const appState = {
 initUI();
 setupNavigation();
 setupConnectWallet();
+initMarketUI();
 
 // Boot function - fetch astro data and render
 async function boot(){
   try{
-    const data = await fetchAstro();
-    if(data) {
-      appState.astroData = data;
-      console.log('✓ Astro data fetched:', data);
-      
-      // Render astro data
-      renderAstroData(data);
-      
-      // Generate and render trading signals (pass entire astroData object)
-      renderSignals(data);
+    // Fetch and render astro data
+    const astroData = await fetchAstro();
+    if(astroData) {
+      appState.astroData = astroData;
+      console.log('✓ Astro data fetched:', astroData);
+      renderAstroData(astroData);
+      renderSignals(astroData);
+    }
+
+    // Fetch and render market data
+    try {
+      const marketData = await fetchMarketPrices(['XRP/USD']);
+      if (marketData) {
+        appState.marketData = marketData;
+        console.log('✓ Market data fetched:', marketData);
+        await renderMarketData(marketData);
+      }
+    } catch (e) {
+      console.warn('⚠ Market data fetch failed:', e.message);
     }
   }catch(e){
     console.error('❌ Boot error:', e);
-    showToast('⚠ Could not fetch astro data', 3000);
+    showToast('⚠ Could not fetch data', 3000);
   }
 }
 
