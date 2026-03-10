@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Cinzel:wght@400;600;900&family=Cinzel+Decorative:wght@400;700&display=swap');
+:root{--bg0:#03020a;--border:rgba(201,168,76,0.18);--gold:#c9a84c;--white:#dde8f8;--dim:#50607a;--cyan:#00d4ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg0);color:var(--white);font-family:'Share Tech Mono',monospace;min-height:100vh}
+#stars{position:fixed;inset:0;z-index:0}
+.shell{position:relative;z-index:10;max-width:1440px;margin:0 auto;padding:0 16px 60px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 0 14px;border-bottom:1px solid var(--border)}
+.logo{font-family:'Cinzel Decorative',serif;font-size:17px;font-weight:700;color:var(--gold);letter-spacing:3px}
+.topbar-right{display:flex;align-items:center;gap:18px}
+.live-pill{display:flex;align-items:center;gap:6px;background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.2);border-radius:2px;padding:4px 10px;font-size:10px;letter-spacing:2px;color:var(--cyan)}
+.blink{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px rgba(0,212,255,0.5)}
+#clock{font-size:11px;color:var(--dim)}
+.hero{padding:30px 0 22px;text-align:center}
+.hero-eyebrow{font-size:9px;letter-spacing:5px;color:var(--gold);margin-bottom:8px}
+.hero-title{font-family:'Cinzel Decorative',serif;font-size:36px;color:var(--gold)}
+.hero-sub{font-size:10px;color:var(--dim);margin-top:6px}
+footer{text-align:center;padding:20px 0 6px;border-top:1px solid var(--border);font-size:10px;color:var(--dim)}

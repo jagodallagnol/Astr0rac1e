@@ -1,0 +1,26 @@
+{
+  "name": "astr0rac1e",
+  "version": "1.0.0",
+  "description": "Astrology Trading Oracle powered by ephemeris calculations and XRPL integration",
+  "main": "netlify/functions/astro.js",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build step needed for static + serverless functions'",
+    "start": "netlify dev"
+  },
+  "keywords": [
+    "astrology",
+    "trading",
+    "xrpl",
+    "xumm",
+    "ephemeris",
+    "oracle",
+    "xrp"
+  ],
+  "author": "jagodallagnol",
+  "license": "PRIVATE",
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  },
+  "dependencies": {}
+}

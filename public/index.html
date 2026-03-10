@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ÆTHER_OS v12 • Astro Oracle • XRP Market Signals</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --lime: #ccff00;
+            --void: #050505;
+            --red: #ff3333;
+            --green: #00ff88;
+            --cyan: #00ffff;
+            --orange: #ffaa00;
+            --dark: #0a0a0f;
+            --surface: #1a1a25;
+            --border: rgba(204, 255, 0, 0.15);
+            --text: #e0e0ff;
+            --dim: #888899;
+            --glow: 0 0 10px rgba(204, 255, 0, 0.4);
+            --glow-red: 0 0 10px rgba(255, 51, 51, 0.4);
+            --glow-green: 0 0 10px rgba(0, 255, 136, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: var(--void);
+            color: var(--text);
+            font-family: 'Share Tech Mono', monospace;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg, rgba(204, 255, 0, 0.02), rgba(204, 255, 0, 0.02) 1px, transparent 1px, transparent 2px);
+            z-index: 9999;
+        }
+
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+            20%, 24%, 55% { opacity: 0.95; }
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            animation: flicker 0.15s infinite;
+            z-index: 9998;
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100%;
+            padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+        }
+
+        .header {
+            border-bottom: 2px solid var(--lime);
+            padding: 12px 0;
+            margin-bottom: 12px;
+            text-align: center;
+            box-shadow: var(--glow);
+        }
+
+        .logo {
+            font-family: 'UnifrakturMaguntia', serif;
+            font-size: 28px;
+            font-weight: 400;
+            color: var(--lime);
+            letter-spacing: 2px;
+            text-shadow: var(--glow);
+        }
+
+        .tagline {
+            font-size: 9px;
+            color: var(--dim);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .timestamp {
+            font-size: 8px;
+            color: var(--dim);
+            margin-top: 4px;
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-right: 6px;
+        }
+
+        .main-content::-webkit-scrollbar { width: 6px; }
+        .main-content::-webkit-scrollbar-track { background: var(--dark); }
+        .main-content::-webkit-scrollbar-thumb { background: var(--lime); border-radius: 3px; }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .panel {
+            border: 2px solid var(--border);
+            background: rgba(20, 20, 30, 0.6);
+            padding: 12px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .panel::before {
+            content: '▟ ▖';
+            position: absolute;
+            top: 2px;
+            right: 4px;
+            font-size: 8px;
+            color: var(--lime);
+            opacity: 0.5;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+        }
+
+        .panel-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--lime);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: var(--glow);
+        }
+
+        .panel-icon { font-size: 12px; margin-right: 6px; }
+
+        #signals-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+        }
+
+        .signal-card {
+            border: 2px solid;
+            background: rgba(20, 20, 30, 0.8);
+            padding: 10px;
+            font-size: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signal-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(204, 255, 0, 0.02) 2px, rgba(204, 255, 0, 0.02) 4px);
+            pointer-events: none;
+        }
+
+        .signal-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 6px;
+            padding-bottom: 4px;
+            border-bottom: 1px dotted currentColor;
+        }
+
+        .signal-pair {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cyan);
+        }
+
+        .signal-direction {
+            font-weight: 700;
+        }
+
+        .signal-direction.long {
+            color: var(--green);
+            text-shadow: var(--glow-green);
+        }
+
+        .signal-direction.short {
+            color: var(--red);
+            text-shadow: var(--glow-red);
+        }
+
+        .signal-confidence { margin: 6px 0; }
+
+        .confidence-bar {
+            width: 100%;
+            height: 3px;
+            background: var(--dark);
+            border: 1px solid var(--border);
+            margin-bottom: 2px;
+            overflow: hidden;
+        }
+
+        .confidence-fill { height: 100%; transition: width 0.3s ease; }
+
+        .signal-reason {
+            background: rgba(204, 255, 0, 0.05);
+            padding: 4px;
+            margin: 4px 0;
+            border-left: 2px solid var(--lime);
+            font-size: 7px;
+            line-height: 1.4;
+        }
+
+        .signal-actions {
+            display: flex;
+            gap: 4px;
+            margin-top: 6px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 3px;
+            background: var(--dark);
+            border: 1px solid var(--lime);
+            color: var(--lime);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 7px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--lime);
+            color: var(--void);
+            box-shadow: var(--glow);
+        }
+
+        .astro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+        }
+
+        .astro-item {
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid var(--border);
+            padding: 8px;
+            font-size: 8px;
+        }
+
+        .astro-item.moon {
+            grid-column: 1 / -1;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .moon-emoji { font-size: 32px; display: block; margin: 6px 0; }
+
+        .moon-info { font-size: 9px; }
+
+        .moon-phase-name {
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .moon-illumination {
+            color: var(--dim);
+            font-size: 8px;
+        }
+
+        .zodiac-position {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .zodiac-icon { font-size: 14px; }
+
+        .zodiac-info { flex: 1; }
+
+        .zodiac-name {
+            color: var(--lime);
+            font-weight: 700;
+            font-size: 9px;
+        }
+
+        .zodiac-degree {
+            color: var(--dim);
+            font-size: 7px;
+        }
+
+        #aspects-list { list-style: none; }
+
+        .aspect-item {
+            border-left: 3px solid;
+            padding-left: 6px;
+            margin: 4px 0;
+            font-size: 8px;
+            line-height: 1.3;
+        }
+
+        .oracle-message {
+            font-style: italic;
+            padding: 8px;
+            background: rgba(204, 255, 0, 0.05);
+            border: 1px solid var(--border);
+            color: var(--cyan);
+            font-size: 9px;
+            line-height: 1.4;
+            border-left: 3px solid var(--lime);
+        }
+
+        .oracle-timestamp {
+            font-size: 7px;
+            color: var(--dim);
+            margin-top: 4px;
+            text-align: right;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5, 5, 5, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            border: 2px solid var(--lime);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .modal.hidden { display: none; }
+
+        @keyframes slideIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--void);
+            border: 2px solid var(--lime);
+            padding: 20px;
+            max-width: 300px;
+            width: 90%;
+            text-align: center;
+            box-shadow: var(--glow), inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-title {
+            font-family: 'UnifrakturMaguntia', serif;
+            font-size: 20px;
+            color: var(--lime);
+            margin-bottom: 12px;
+            text-shadow: var(--glow);
+        }
+
+        .modal-label {
+            display: block;
+            font-size: 9px;
+            color: var(--dim);
+            margin-top: 12px;
+            margin-bottom: 4px;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 8px;
+            background: var(--dark);
+            border: 1px solid var(--lime);
+            color: var(--lime);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            margin-bottom: 12px;
+        }
+
+        .modal-input::placeholder { color: var(--dim); }
+
+        .modal-input:focus {
+            outline: none;
+            box-shadow: 0 0 10px var(--lime);
+            background: rgba(20, 20, 30, 0.8);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 10px;
+            background: var(--dark);
+            border: 1px solid var(--lime);
+            color: var(--lime);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-btn:hover {
+            background: var(--lime);
+            color: var(--void);
+            box-shadow: var(--glow);
+        }
+
+        .modal-btn.secondary {
+            border-color: var(--dim);
+            color: var(--dim);
+        }
+
+        .modal-btn.secondary:hover {
+            background: var(--dim);
+            color: var(--void);
+        }
+
+        .nav-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            padding-top: 12px;
+            border-top: 2px solid var(--lime);
+            margin-top: auto;
+            box-shadow: var(--glow);
+        }
+
+        .nav-btn {
+            padding: 10px;
+            background: var(--dark);
+            border: 2px solid var(--border);
+            color: var(--text);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--lime);
+            color: var(--lime);
+            box-shadow: var(--glow);
+        }
+
+        .nav-btn.active {
+            background: var(--lime);
+            color: var(--void);
+            border-color: var(--lime);
+            box-shadow: var(--glow);
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 4px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 6px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--dim);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: var(--text);
+            border-color: var(--lime);
+        }
+
+        .tab-btn.active {
+            background: rgba(204, 255, 0, 0.1);
+            color: var(--lime);
+            border-color: var(--lime);
+        }
+
+        .inner-page { display: none; }
+        .inner-page.active { display: block; }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: var(--dim);
+            font-size: 9px;
+        }
+
+        @media (max-width: 430px) {
+            .logo { font-size: 20px; }
+            #signals-container { grid-template-columns: 1fr; }
+            .astro-grid { grid-template-columns: repeat(2, 1fr); }
+            .modal-content { max-width: 90%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="logo">ÆTHER_OS</div>
+            <div class="tagline">// ASTRO ORACLE ENGINE //</div>
+            <div class="timestamp" id="timestamp">--:-- UTC</div>
+        </div>
+
+        <div class="main-content">
+            <div class="page active" data-page-content="bot">
+                <div class="panel">
+                    <div class="panel-header">
+                        <span><span class="panel-icon">📡</span><span class="panel-title">Bot Signals</span></span>
+                    </div>
+                    <div id="signals-container" style="min-height: 100px;">
+                        <div class="empty">Loading signals...</div>
+                    </div>
+                </div>
+
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-section="bot" data-inner-tab="active">ACTIVE</button>
+                    <button class="tab-btn" data-section="bot" data-inner-tab="history">HISTORY</button>
+                    <button class="tab-btn" data-section="bot" data-inner-tab="settings">CONFIG</button>
+                </div>
+
+                <div data-inner-content="bot" data-tab="active" class="inner-page active">
+                    <div class="panel" style="font-size: 8px; line-height: 1.5;">
+                        <div style="color: var(--green);">✓ Connected to: <span id="endpoint-display">--</span></div>
+                        <div style="color: var(--dim); margin-top: 4px;">Wallet: <span id="wallet-display" style="font-family: monospace; color: var(--cyan);">--</span></div>
+                        <div style="color: var(--dim); margin-top: 4px;">Next update: <span id="next-update" style="color: var(--orange);">60s</span></div>
+                    </div>
+                </div>
+
+                <div data-inner-content="bot" data-tab="history" class="inner-page">
+                    <div class="panel empty" style="height: 100px;">No signal history yet</div>
+                </div>
+
+                <div data-inner-content="bot" data-tab="settings" class="inner-page">
+                    <div class="panel" style="font-size: 8px;">
+                        <div class="modal-label">API Endpoint</div>
+                        <input type="text" id="apiEndpoint" class="modal-input" value="http://localhost:3000" placeholder="Backend URL">
+                        <button class="action-btn" onclick="updateEndpoint()" style="width: 100%; margin-top: 8px;">SAVE</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" data-page-content="market">
+                <div class="panel">
+                    <div class="panel-header">
+                        <span><span class="panel-icon">📊</span><span class="panel-title">Market Data</span></span>
+                    </div>
+                    <div class="empty" style="height: 150px;">XRP market data integration coming soon</div>
+                </div>
+            </div>
+
+            <div class="page" data-page-content="astro">
+                <div class="panel">
+                    <div class="panel-header">
+                        <span><span class="panel-icon">🪐</span><span class="panel-title">Astro Data</span></span>
+                    </div>
+
+                    <div class="astro-item moon">
+                        <span class="moon-emoji" id="moon-emoji">🌑</span>
+                        <div class="moon-info">
+                            <div class="moon-phase-name" id="moon-phase-name">New Moon</div>
+                            <div class="moon-illumination" id="moon-illumination">-- % illuminated</div>
+                        </div>
+                    </div>
+
+                    <div class="tab-buttons" style="margin-top: 8px;">
+                        <button class="tab-btn active" data-section="astro" data-inner-tab="planets">PLANETS</button>
+                        <button class="tab-btn" data-section="astro" data-inner-tab="aspects">ASPECTS</button>
+                        <button class="tab-btn" data-section="astro" data-inner-tab="oracle">ORACLE</button>
+                    </div>
+
+                    <div data-inner-content="astro" data-tab="planets" class="inner-page active">
+                        <div class="astro-grid">
+                            <div class="astro-item"><div style="color: var(--orange); font-weight: 700;">☀ Sun</div><div id="sun-zodiac" style="font-size: 7px; margin-top: 4px;">Loading...</div></div>
+                            <div class="astro-item"><div style="color: var(--cyan); font-weight: 700;">☽ Moon</div><div style="font-size: 7px; margin-top: 4px; color: var(--dim);">--</div></div>
+                            <div class="astro-item"><div style="color: var(--green); font-weight: 700;">♀ Venus</div><div style="font-size: 7px; margin-top: 4px; color: var(--dim);">--</div></div>
+                            <div class="astro-item"><div style="color: var(--red); font-weight: 700;">♂ Mars</div><div style="font-size: 7px; margin-top: 4px; color: var(--dim);">--</div></div>
+                            <div class="astro-item"><div style="color: var(--cyan); font-weight: 700;">♃ Jupiter</div><div style="font-size: 7px; margin-top: 4px; color: var(--dim);">--</div></div>
+                            <div class="astro-item"><div style="color: var(--lime); font-weight: 700;">♄ Saturn</div><div style="font-size: 7px; margin-top: 4px; color: var(--dim);">--</div></div>
+                        </div>
+                    </div>
+
+                    <div data-inner-content="astro" data-tab="aspects" class="inner-page">
+                        <ul id="aspects-list" class="aspect-item">
+                            <li style="padding: 8px; color: var(--dim);">Loading aspects...</li>
+                        </ul>
+                    </div>
+
+                    <div data-inner-content="astro" data-tab="oracle" class="inner-page">
+                        <div id="oracle-text" class="oracle-message">Consulting the stars...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" data-page-content="log">
+                <div class="panel">
+                    <div class="panel-header">
+                        <span><span class="panel-icon">📝</span><span class="panel-title">System Log</span></span>
+                    </div>
+                    <div id="log-container" style="font-size: 7px; line-height: 1.4; max-height: 200px; overflow-y: auto;">
+                        <div style="color: var(--dim);">System initialized. Waiting for data...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-bar">
+            <button class="nav-btn active" data-page="bot">🤖 BOT</button>
+            <button class="nav-btn" data-page="market">📊 MARKET</button>
+            <button class="nav-btn" data-page="astro">🪐 ASTRO</button>
+            <button class="nav-btn" data-page="log">📝 LOG</button>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="setup">
+        <div class="modal-content">
+            <div class="modal-title">ÆTHER_OS</div>
+            <div style="color: var(--dim); font-size: 9px; margin-bottom: 16px;">Initialize wallet connection</div>
+            
+            <label class="modal-label">Wallet Address (XRPL)</label>
+            <input type="password" id="walletAddr" class="modal-input" placeholder="rN7n7otQDd6FczFgLdSqtcsAUxDkw6fzRH">
+            <button style="font-size: 7px; margin-left: 6px; color: var(--dim); border: none; background: transparent; cursor: pointer; text-decoration: underline;" onclick="toggleWalletInput()">SHOW</button>
+            
+            <label class="modal-label">API Endpoint</label>
+            <input type="text" id="apiEndpoint" class="modal-input" placeholder="http://localhost:3000" value="http://localhost:3000">
+            
+            <div class="modal-buttons">
+                <button class="modal-btn" id="setupBtn">CONNECT</button>
+                <button class="modal-btn secondary" id="skipBtn">SKIP</button>
+            </div>
+
+            <div style="font-size: 7px; color: var(--dim); margin-top: 12px;">
+                Keep secrets safe. Wallet stored locally only.
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { appState, boot, showToast } from './js/app.js';
+        import { setupNavigation, setupConnectWallet, toggleWalletInput } from './js/nav.js';
+        import { renderSignals, renderAstroData } from './js/ui.js';
+
+        window.toggleWalletInput = toggleWalletInput;
+        window.updateEndpoint = function() {
+            const endpoint = document.getElementById('apiEndpoint').value.trim();
+            if (!endpoint) {
+                showToast('❌ Enter valid endpoint', 2000);
+                return;
+            }
+            localStorage.setItem('apiEndpoint', endpoint);
+            appState.apiEndpoint = endpoint;
+            showToast('✓ Endpoint updated', 2000);
+        };
+
+        function updateTimestamp() {
+            const now = new Date();
+            const utcTime = now.toLocaleTimeString('en-US', { timeZone: 'UTC', hour12: false });
+            document.getElementById('timestamp').textContent = utcTime + ' UTC';
+        }
+        updateTimestamp();
+        setInterval(updateTimestamp, 1000);
+
+        setupNavigation();
+        setupConnectWallet();
+
+        boot();
+        setInterval(boot, 60000);
+
+        window.appState = appState;
+        window.renderSignals = renderSignals;
+        window.renderAstroData = renderAstroData;
+    </script>
+</body>
+</html>
