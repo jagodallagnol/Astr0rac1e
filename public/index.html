@@ -547,11 +547,210 @@
             font-size: 9px;
         }
 
+        .status-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .status-item {
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid var(--border);
+            padding: 8px;
+            font-size: 8px;
+        }
+
+        .status-label {
+            color: var(--dim);
+            font-size: 7px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-value {
+            color: var(--cyan);
+            font-weight: 700;
+            font-size: 10px;
+            margin-top: 2px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .status-online {
+            color: var(--green);
+            text-shadow: var(--glow-green);
+        }
+
+        .status-positive {
+            color: var(--green);
+        }
+
+        .status-negative {
+            color: var(--red);
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 8px;
+            background: var(--dark);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-btn:hover {
+            border-color: var(--lime);
+        }
+
+        .mode-btn.active {
+            background: var(--lime);
+            color: var(--void);
+            border-color: var(--lime);
+            box-shadow: var(--glow);
+        }
+
+        .mode-icon { margin-right: 4px; }
+
+        .assets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .asset-card {
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid var(--border);
+            padding: 10px;
+            font-size: 8px;
+        }
+
+        .asset-name {
+            color: var(--cyan);
+            font-weight: 700;
+            font-size: 9px;
+            margin-bottom: 4px;
+        }
+
+        .asset-price {
+            font-size: 10px;
+            color: var(--lime);
+            font-weight: 700;
+        }
+
+        .asset-change {
+            font-size: 7px;
+            color: var(--dim);
+            margin-top: 2px;
+        }
+
+        .logs-section {
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid var(--border);
+            padding: 10px;
+            font-size: 7px;
+            line-height: 1.3;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            margin: 2px 0;
+            color: var(--dim);
+        }
+
+        .log-entry.info { color: var(--cyan); }
+        .log-entry.success { color: var(--green); }
+        .log-entry.warning { color: var(--orange); }
+        .log-entry.error { color: var(--red); }
+
+        .backtest-btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--dark);
+            border: 1px solid var(--lime);
+            color: var(--lime);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        .backtest-btn:hover {
+            background: var(--lime);
+            color: var(--void);
+            box-shadow: var(--glow);
+        }
+
+        .backtest-results {
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid var(--border);
+            padding: 10px;
+            margin-top: 8px;
+            font-size: 8px;
+            line-height: 1.4;
+        }
+
+        .backtest-stat {
+            display: flex;
+            justify-content: space-between;
+            margin: 4px 0;
+            padding-bottom: 4px;
+            border-bottom: 1px dotted var(--border);
+        }
+
+        .backtest-label {
+            color: var(--dim);
+        }
+
+        .backtest-value {
+            color: var(--lime);
+            font-weight: 700;
+        }
+
+        .install-prompt {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--green);
+            padding: 10px;
+            margin-bottom: 12px;
+            font-size: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .install-btn {
+            padding: 4px 8px;
+            background: var(--green);
+            color: var(--void);
+            border: none;
+            font-size: 7px;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
         @media (max-width: 430px) {
             .logo { font-size: 20px; }
             #signals-container { grid-template-columns: 1fr; }
             .astro-grid { grid-template-columns: repeat(2, 1fr); }
             .modal-content { max-width: 90%; }
+            .status-bar { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
@@ -565,34 +764,124 @@
 
         <div class="main-content">
             <div class="page active" data-page-content="bot">
+                <!-- PWA Install Prompt -->
+                <div id="install-prompt" class="install-prompt" style="display: none;">
+                    <span>🍎 INSTALLA_APP_SUL_DISPOSITIVO</span>
+                    <button class="install-btn" onclick="installApp()">INSTALLA</button>
+                    <button class="install-btn" style="background: var(--dim);" onclick="dismissInstall()">NON ORA</button>
+                </div>
+
+                <!-- Bot Status Dashboard -->
+                <div class="status-bar" id="bot-status">
+                    <div class="status-item">
+                        <div class="status-label">Status</div>
+                        <div class="status-value status-online" id="bot-status-indicator">● ONLINE</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-label">Balance</div>
+                        <div class="status-value" id="bot-balance">$10,000</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-label">P&L</div>
+                        <div class="status-value status-positive" id="bot-pnl">+$0</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-label">Trades</div>
+                        <div class="status-value" id="bot-trades">0</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-label">Win%</div>
+                        <div class="status-value" id="bot-winrate">--</div>
+                    </div>
+                </div>
+
+                <!-- Operation Mode Selector -->
                 <div class="panel">
                     <div class="panel-header">
-                        <span><span class="panel-icon">📡</span><span class="panel-title">Bot Signals</span></span>
+                        <span class="panel-title">Modalità_Operativa</span>
                     </div>
-                    <div id="signals-container" style="min-height: 100px;">
+                    <div class="mode-selector">
+                        <button class="mode-btn active" id="mode-notify" data-mode="notify" onclick="setOperationMode('notify')">
+                            <span class="mode-icon">�</span>XRPL_NOTIFY
+                        </button>
+                        <button class="mode-btn" id="mode-auto" data-mode="auto" onclick="setOperationMode('auto')">
+                            <span class="mode-icon">⚡</span>XRPL_AUTO
+                        </button>
+                    </div>
+                    <div style="font-size: 7px; color: var(--dim);">
+                        <span id="mode-description">Push → approvi</span>
+                    </div>
+                </div>
+
+                <!-- Monitored Assets -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <span class="panel-title">ASSET_MONITORATI</span>
+                    </div>
+                    <div class="assets-grid" id="assets-grid">
+                        <div class="asset-card">
+                            <div class="asset-name">BTC</div>
+                            <div class="asset-price" id="asset-btc">-- USD</div>
+                            <div class="asset-change">loading...</div>
+                        </div>
+                        <div class="asset-card">
+                            <div class="asset-name">XRP</div>
+                            <div class="asset-price" id="asset-xrp">-- USD</div>
+                            <div class="asset-change">loading...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Astrological Strategies -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <span class="panel-title">STRATEGIE_ASTROLOGICHE</span>
+                    </div>
+                    <div style="font-size: 8px; line-height: 1.4; color: var(--dim);">
+                        <div>[ASTRO]: Strategie attive basate su posizione lunare</div>
+                        <div style="margin-top: 4px; color: var(--cyan);">[LOG]: ⟳ <span id="strategy-status">Calcolo strategie...</span></div>
+                    </div>
+                </div>
+
+                <!-- Active Signals -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <span><span class="panel-icon">📡</span><span class="panel-title">SEGNALI_ATTIVI</span></span>
+                    </div>
+                    <div id="signals-container" style="min-height: 80px;">
                         <div class="empty">Loading signals...</div>
                     </div>
                 </div>
 
+                <!-- Tabs -->
                 <div class="tab-buttons">
                     <button class="tab-btn active" data-section="bot" data-inner-tab="active">ACTIVE</button>
-                    <button class="tab-btn" data-section="bot" data-inner-tab="history">HISTORY</button>
-                    <button class="tab-btn" data-section="bot" data-inner-tab="settings">CONFIG</button>
+                    <button class="tab-btn" data-section="bot" data-inner-tab="backtest">BACKTEST</button>
+                    <button class="tab-btn" data-section="bot" data-inner-tab="config">CONFIG</button>
                 </div>
 
+                <!-- ACTIVE Tab -->
                 <div data-inner-content="bot" data-tab="active" class="inner-page active">
-                    <div class="panel" style="font-size: 8px; line-height: 1.5;">
-                        <div style="color: var(--green);">✓ Connected to: <span id="endpoint-display">--</span></div>
-                        <div style="color: var(--dim); margin-top: 4px;">Wallet: <span id="wallet-display" style="font-family: monospace; color: var(--cyan);">--</span></div>
-                        <div style="color: var(--dim); margin-top: 4px;">Next update: <span id="next-update" style="color: var(--orange);">60s</span></div>
+                    <div class="logs-section">
+                        <div class="log-entry info">[LOG]: Analisi frammenti astrali in corso...</div>
+                        <div class="log-entry info">[LOG]: ⟳ Calcolo segnali...</div>
+                        <div class="log-entry success" id="last-log">[✓] Sistema pronto</div>
                     </div>
                 </div>
 
-                <div data-inner-content="bot" data-tab="history" class="inner-page">
-                    <div class="panel empty" style="height: 100px;">No signal history yet</div>
+                <!-- BACKTEST Tab -->
+                <div data-inner-content="bot" data-tab="backtest" class="inner-page">
+                    <div class="panel">
+                        <div style="font-size: 8px; line-height: 1.5; margin-bottom: 12px;">
+                            <div style="color: var(--dim);">Analizza segnali storici con moon phase correlation</div>
+                        </div>
+                        <button class="backtest-btn" onclick="window.runBacktestFromUI()">⏮ RUN BACKTEST</button>
+                        <div id="backtest-results-section"></div>
+                    </div>
                 </div>
 
-                <div data-inner-content="bot" data-tab="settings" class="inner-page">
+                <!-- CONFIG Tab -->
+                <div data-inner-content="bot" data-tab="config" class="inner-page">
                     <div class="panel" style="font-size: 8px;">
                         <div class="modal-label">API Endpoint</div>
                         <input type="text" id="apiEndpoint" class="modal-input" value="http://localhost:3000" placeholder="Backend URL">
@@ -685,34 +974,138 @@
     </div>
 
     <div class="modal hidden" id="setup">
-        <div class="modal-content">
+        <div class="modal-content" style="max-width: 350px;">
             <div class="modal-title">ÆTHER_OS</div>
-            <div style="color: var(--dim); font-size: 9px; margin-bottom: 16px;">Initialize wallet connection</div>
+            <div style="color: var(--dim); font-size: 8px; margin-bottom: 16px; letter-spacing: 1px; text-transform: uppercase;">
+                ACCESSO_DECENTRALIZZATO · FIRMA_CON_XAMAN
+            </div>
             
-            <label class="modal-label">Wallet Address (XRPL)</label>
-            <input type="password" id="walletAddr" class="modal-input" placeholder="rN7n7otQDd6FczFgLdSqtcsAUxDkw6fzRH">
-            <button style="font-size: 7px; margin-left: 6px; color: var(--dim); border: none; background: transparent; cursor: pointer; text-decoration: underline;" onclick="toggleWalletInput()">SHOW</button>
-            
-            <label class="modal-label">API Endpoint</label>
-            <input type="text" id="apiEndpoint" class="modal-input" placeholder="http://localhost:3000" value="http://localhost:3000">
-            
-            <div class="modal-buttons">
-                <button class="modal-btn" id="setupBtn">CONNECT</button>
-                <button class="modal-btn secondary" id="skipBtn">SKIP</button>
+            <!-- Wallet Connection Options -->
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;">
+                <button class="modal-btn" id="connectXamanBtn" onclick="connectXaman()" style="background: rgba(204, 255, 0, 0.1); border: 2px solid var(--lime);">
+                    <span style="font-size: 12px; margin-right: 4px;">⬡</span>CONNETTI CON XAMAN
+                </button>
+                <button class="modal-btn secondary" id="demoModeBtn" onclick="startDemoMode()" style="border: 2px solid var(--dim);">
+                    <span style="font-size: 12px; margin-right: 4px;">◈</span>DEMO — ESPLORA SENZA WALLET
+                </button>
             </div>
 
-            <div style="font-size: 7px; color: var(--dim); margin-top: 12px;">
-                Keep secrets safe. Wallet stored locally only.
+            <!-- Warning -->
+            <div style="font-size: 7px; color: var(--orange); background: rgba(255, 170, 0, 0.1); padding: 8px; border-left: 2px solid var(--orange); margin-bottom: 12px; line-height: 1.3;">
+                ⚠ Strumento educativo · NON consulenza finanziaria · Il trading crypto comporta rischi elevati
+            </div>
+
+            <!-- Alternative Wallet Input (Hidden by default) -->
+            <div id="manual-wallet-section" style="display: none;">
+                <label class="modal-label">Wallet Address (XRPL)</label>
+                <input type="password" id="walletAddr" class="modal-input" placeholder="rN7n7otQDd6FczFgLdSqtcsAUxDkw6fzRH">
+                <button style="font-size: 7px; margin-left: 6px; color: var(--dim); border: none; background: transparent; cursor: pointer; text-decoration: underline;" onclick="toggleWalletInput()">SHOW</button>
+                
+                <label class="modal-label">API Endpoint</label>
+                <input type="text" id="apiEndpoint" class="modal-input" placeholder="http://localhost:3000">
+                
+                <button class="modal-btn" onclick="connectManualWallet()" style="margin-top: 12px;">CONNECT</button>
+            </div>
+
+            <!-- Copyright -->
+            <div style="font-size: 6px; color: var(--dim); margin-top: 12px; letter-spacing: 1px; text-align: center;">
+                © 2026 · Solo uso personale ed educativo
             </div>
         </div>
     </div>
 
     <script type="module">
-        import { appState, boot, showToast } from './js/app.js';
+        import { appState, boot, showToast, addLog, runBacktest } from './js/app.js';
         import { setupNavigation, setupConnectWallet, toggleWalletInput } from './js/nav.js';
         import { renderSignals, renderAstroData } from './js/ui.js';
 
         window.toggleWalletInput = toggleWalletInput;
+        window.appState = appState;
+        window.renderSignals = renderSignals;
+        window.renderAstroData = renderAstroData;
+        window.addLog = addLog;
+        window.showToast = showToast;
+
+        // Operation Mode
+        window.setOperationMode = function(mode) {
+            appState.operationMode = mode;
+            localStorage.setItem('operationMode', mode);
+            
+            // Update UI
+            document.getElementById('mode-notify').classList.toggle('active', mode === 'notify');
+            document.getElementById('mode-auto').classList.toggle('active', mode === 'auto');
+            
+            const desc = mode === 'notify' ? 'Push → approvi' : 'Full automatico';
+            document.getElementById('mode-description').textContent = desc;
+            
+            addLog(`[✓] Modalità: ${mode.toUpperCase()}`, 'success');
+        };
+
+        // PWA Install
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('install-prompt').style.display = 'flex';
+        });
+
+        window.installApp = async function() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            console.log(`User response to the install prompt: ${outcome}`);
+            deferredPrompt = null;
+            document.getElementById('install-prompt').style.display = 'none';
+        };
+
+        window.dismissInstall = function() {
+            document.getElementById('install-prompt').style.display = 'none';
+        };
+
+        // Wallet Connection
+        window.connectXaman = async function() {
+            showToast('🔐 Preparando connessione Xaman...', 3000);
+            // This would connect to Xaman SDK in production
+            addLog('[LOG]: Connessione Xaman in preparazione...', 'info');
+            setTimeout(() => {
+                appState.isConnected = true;
+                document.getElementById('setup').classList.add('hidden');
+                showToast('✓ Wallet connesso', 2000);
+                addLog('[✓] Wallet connesso', 'success');
+            }, 1500);
+        };
+
+        window.startDemoMode = function() {
+            appState.isDemoMode = true;
+            appState.isConnected = true;
+            appState.walletAddr = 'rDemo7777777777777777777777777777';
+            localStorage.setItem('demoMode', 'true');
+            document.getElementById('setup').classList.add('hidden');
+            showToast('◈ Demo Mode Attivato', 2000);
+            addLog('[✓] Demo Mode - Nessun wallet richiesto', 'success');
+        };
+
+        window.connectManualWallet = function() {
+            const wallet = document.getElementById('walletAddr').value.trim();
+            const endpoint = document.getElementById('apiEndpoint').value.trim();
+            
+            if (!wallet || !endpoint) {
+                showToast('❌ Inserisci wallet e endpoint', 2000);
+                return;
+            }
+            
+            localStorage.setItem('walletAddr', wallet);
+            localStorage.setItem('apiEndpoint', endpoint);
+            appState.walletAddr = wallet;
+            appState.apiEndpoint = endpoint;
+            appState.isConnected = true;
+            
+            document.getElementById('setup').classList.add('hidden');
+            showToast('✓ Wallet connesso', 2000);
+            addLog('[✓] Wallet manuale connesso', 'success');
+        };
+
+        // Update endpoint
         window.updateEndpoint = function() {
             const endpoint = document.getElementById('apiEndpoint').value.trim();
             if (!endpoint) {
@@ -724,6 +1117,49 @@
             showToast('✓ Endpoint updated', 2000);
         };
 
+        // Backtest from UI
+        window.runBacktestFromUI = async function() {
+            showToast('⏮ Esecuzione backtest...', 2000);
+            addLog('[LOG]: Analisi storica in corso...', 'info');
+            
+            try {
+                const result = await runBacktest('XRP/USD', 30);
+                if (result) {
+                    const html = `
+                        <div class="backtest-results">
+                            <div class="backtest-stat">
+                                <span class="backtest-label">Win Rate:</span>
+                                <span class="backtest-value">${result.winRate}%</span>
+                            </div>
+                            <div class="backtest-stat">
+                                <span class="backtest-label">Total Signals:</span>
+                                <span class="backtest-value">${result.totalSignals}</span>
+                            </div>
+                            <div class="backtest-stat">
+                                <span class="backtest-label">Profitable:</span>
+                                <span class="backtest-value">${result.profitableSignals}</span>
+                            </div>
+                            <div class="backtest-stat">
+                                <span class="backtest-label">Max P&L:</span>
+                                <span class="backtest-value" style="color: var(--green);">+$${result.maxProfit}</span>
+                            </div>
+                            <div class="backtest-stat">
+                                <span class="backtest-label">Max Loss:</span>
+                                <span class="backtest-value" style="color: var(--red);">-$${result.maxLoss}</span>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('backtest-results-section').innerHTML = html;
+                    addLog(`[✓] Backtest: ${result.winRate}% win rate`, 'success');
+                }
+            } catch (e) {
+                console.error('Backtest error:', e);
+                addLog('[❌] Backtest fallito', 'error');
+                showToast('❌ Backtest error', 2000);
+            }
+        };
+
+        // Timestamp
         function updateTimestamp() {
             const now = new Date();
             const utcTime = now.toLocaleTimeString('en-US', { timeZone: 'UTC', hour12: false });
@@ -732,15 +1168,23 @@
         updateTimestamp();
         setInterval(updateTimestamp, 1000);
 
+        // Initialize
         setupNavigation();
         setupConnectWallet();
+
+        // Check if demoMode was already set
+        if (localStorage.getItem('demoMode') === 'true') {
+            appState.isDemoMode = true;
+            appState.isConnected = true;
+            document.getElementById('setup').classList.add('hidden');
+        }
 
         boot();
         setInterval(boot, 60000);
 
-        window.appState = appState;
-        window.renderSignals = renderSignals;
-        window.renderAstroData = renderAstroData;
+        // Export runBacktest for use
+        window.runBacktest = runBacktest;
+        window.runBacktestFromUI = window.runBacktestFromUI;
     </script>
 </body>
 </html>
