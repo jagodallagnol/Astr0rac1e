@@ -7,8 +7,8 @@
 import { appState } from './app.js';
 
 export async function fetchAstro() {
-  const endpoint = appState.apiEndpoint || 'http://localhost:3000';
-  const path = '/api/astro';
+  const endpoint = appState.apiEndpoint || window.location.origin;
+  const path = '/.netlify/functions/astro';
   const fullUrl = `${endpoint}${path}`;
   
   try {
@@ -112,8 +112,8 @@ export function generateSignals(astroData) {
  * Create XUMM payload for signing transactions
  */
 export async function createXummPayload(tx, memo = '') {
-  const endpoint = appState.apiEndpoint || 'http://localhost:3000';
-  const url = `${endpoint}/api/xumm/payload`;
+  const endpoint = appState.apiEndpoint || window.location.origin;
+  const url = `${endpoint}/.netlify/functions/xumm-payload`;
   
   try {
     console.log('🔐 Creating XUMM payload for:', tx);

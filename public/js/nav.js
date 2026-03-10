@@ -30,7 +30,7 @@ export function setupConnectWallet() {
   if (setupBtn) {
     setupBtn.addEventListener('click', () => {
       const walletAddr = document.getElementById('walletAddr')?.value.trim();
-      const apiEndpoint = document.getElementById('apiEndpoint')?.value.trim() || 'http://localhost:3000';
+      const apiEndpoint = document.getElementById('apiEndpoint')?.value.trim() || window.location.origin;
       
       if (!walletAddr) {
         showToast('❌ Enter wallet address', 3000);

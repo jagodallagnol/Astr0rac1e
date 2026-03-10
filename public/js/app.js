@@ -26,7 +26,7 @@ async function boot(){
       // Render astro data
       renderAstroData(data);
       
-      // Generate and render trading signals
+      // Generate and render trading signals (pass entire astroData object)
       renderSignals(data);
     }
   }catch(e){

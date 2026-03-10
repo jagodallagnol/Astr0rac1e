@@ -32,16 +32,18 @@ export async function safeFetch(...args) {
 /**
  * Render trading signals
  */
-export function renderSignals(signals) {
+export function renderSignals(astroData) {
   const container = document.getElementById('signals-container');
   if (!container) return;
+
+  const signals = astroData?.signals || [];
 
   if (!signals || signals.length === 0) {
     container.innerHTML = '<div class="signal-card empty">No signals at this time</div>';
     return;
   }
 
-  container.innerHTML = signals.map(signal => {
+  container.innerHTML = signals.map((signal, index) => {
     const isLong = signal.direction === 'LONG';
     const emoji = isLong ? '📈' : '📉';
     const color = isLong ? '#00ff88' : '#ff3333';
@@ -67,7 +69,7 @@ export function renderSignals(signals) {
         </div>
         <div class="signal-actions">
           <button class="action-btn" onclick="navigator.clipboard.writeText('${signal.pair}')">📋 COPY</button>
-          <button class="action-btn" onclick="window.signSignal(${signals.indexOf(signal)})">✍️ SIGN</button>
+          <button class="action-btn" onclick="window.signSignal(${index})">✍️ SIGN</button>
         </div>
       </div>
     `;
@@ -81,63 +83,62 @@ export function renderAstroData(astroData) {
   if (!astroData) return;
 
   // Render moon phase
-  const moonContainer = document.getElementById('moon-phase');
-  if (moonContainer && astroData.moonPhase) {
-    const phaseEmoji = getMoonEmoji(astroData.moonPhase.phase);
-    const phasePercent = Math.round(astroData.moonPhase.illumination * 100);
+  if (astroData.moon) {
+    const phaseEmoji = getMoonEmoji(astroData.moon.phase);
+    const phasePercent = Math.round(astroData.moon.illumination * 100);
     
-    moonContainer.innerHTML = `
-      <div class="moon-display">
-        <span class="moon-emoji">${phaseEmoji}</span>
-        <div class="moon-info">
-          <div class="moon-phase-name">${astroData.moonPhase.name}</div>
-          <div class="moon-illumination">${phasePercent}% illuminated</div>
-        </div>
-      </div>
-    `;
+    const moonEmojiEl = document.getElementById('moon-emoji');
+    const moonNameEl = document.getElementById('moon-phase-name');
+    const moonIllumEl = document.getElementById('moon-illumination');
+    
+    if (moonEmojiEl) moonEmojiEl.textContent = phaseEmoji;
+    if (moonNameEl) moonNameEl.textContent = astroData.moon.name;
+    if (moonIllumEl) moonIllumEl.textContent = `${phasePercent}% illuminated • ${astroData.moon.sign}`;
   }
 
   // Render zodiac position
   const sunContainer = document.getElementById('sun-zodiac');
-  if (sunContainer && astroData.sun) {
-    const sign = getZodiacSign(astroData.sun.longitude);
-    const degree = astroData.sun.longitude % 30;
-    
-    sunContainer.innerHTML = `
-      <div class="zodiac-position">
-        <div class="zodiac-icon">${getZodiacEmoji(sign)}</div>
-        <div class="zodiac-info">
-          <div class="zodiac-name">Sun in ${sign}</div>
-          <div class="zodiac-degree">${degree.toFixed(1)}°</div>
-        </div>
-      </div>
-    `;
+  if (sunContainer && astroData.planets) {
+    const sun = astroData.planets.sun;
+    if (sun) {
+      const sign = getZodiacSign(sun.longitude);
+      const degree = sun.longitude % 30;
+      
+      sunContainer.innerHTML = `
+        <div style="font-weight: 700; color: var(--orange);">${getZodiacEmoji(sign)} ${sign}</div>
+        <div style="font-size: 6px; color: var(--dim); margin-top: 2px;">${degree.toFixed(1)}°</div>
+      `;
+    }
   }
 
   // Render aspects
   const aspectsContainer = document.getElementById('aspects-list');
   if (aspectsContainer && astroData.aspects) {
-    aspectsContainer.innerHTML = astroData.aspects.map(aspect => {
-      const aspectType = getAspectType(aspect.angle);
-      const color = getAspectColor(aspectType);
-      
-      return `
-        <div class="aspect-item" style="border-left-color: ${color}">
-          <span class="aspect-planets">${aspect.planet1} ⚛ ${aspect.planet2}</span>
-          <span class="aspect-type">${aspectType}</span>
-          <span class="aspect-angle">${aspect.angle.toFixed(1)}°</span>
-        </div>
-      `;
-    }).join('');
+    if (astroData.aspects.length === 0) {
+      aspectsContainer.innerHTML = '<div style="padding: 8px; color: var(--dim); font-size: 8px;">No major aspects at this time</div>';
+    } else {
+      aspectsContainer.innerHTML = astroData.aspects.map(aspect => {
+        const aspectType = getAspectType(aspect.angle);
+        const color = getAspectColor(aspectType);
+        
+        return `
+          <div style="display: grid; grid-template-columns: 1fr auto auto; gap: 4px; padding: 4px 0; border-bottom: 1px dotted var(--border); align-items: center; font-size: 7px;">
+            <span style="color: var(--text);">${aspect.planet1} ⚛ ${aspect.planet2}</span>
+            <span style="color: ${color}; font-weight: 700; text-align: center; min-width: 60px;">${aspectType}</span>
+            <span style="color: var(--orange); text-align: right; min-width: 30px;">${aspect.angle.toFixed(0)}°</span>
+          </div>
+        `;
+      }).join('');
+    }
   }
 
   // Render oracle
   const oracleContainer = document.getElementById('oracle-text');
   if (oracleContainer && astroData.oracle) {
     oracleContainer.innerHTML = `
-      <div class="oracle-message">
-        "${astroData.oracle.message}"
-        <div class="oracle-timestamp">${astroData.oracle.timestamp}</div>
+      <div style="font-size: 8px; line-height: 1.6; color: var(--text); padding: 8px; background: rgba(204, 255, 0, 0.05); border-left: 2px solid var(--lime);">
+        <div style="font-style: italic; margin-bottom: 4px;">"${astroData.oracle.message}"</div>
+        <div style="font-size: 7px; color: var(--dim); margin-top: 4px;">⏰ ${new Date(astroData.oracle.timestamp).toLocaleTimeString()}</div>
       </div>
     `;
   }
