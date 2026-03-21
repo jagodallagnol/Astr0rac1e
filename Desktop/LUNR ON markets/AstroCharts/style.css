@@ -1,0 +1,546 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0b0e14;
+    color: #e0e0e0;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* App Container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 16px;
+    gap: 16px;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    height: 60px;
+    background: transparent;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.logo-icon {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+}
+
+.navbar-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-tabs {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+
+.nav-tab {
+    font-size: 13px;
+    font-weight: 500;
+    color: #8b8e98;
+    cursor: pointer;
+    padding-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-tab:hover {
+    color: #ffffff;
+}
+
+.nav-tab.active {
+    color: #e6b350; /* Gold */
+}
+
+.nav-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #e6b350;
+    box-shadow: 0 0 8px rgba(230, 179, 80, 0.5);
+}
+
+.coming-soon {
+    font-size: 9px;
+    opacity: 0.5;
+    margin-left: 4px;
+}
+
+.connect-btn {
+    background: transparent;
+    border: 1px solid #4a4e5a;
+    color: #e0e0e0;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.connect-btn:hover {
+    border-color: #e6b350;
+    color: #e6b350;
+}
+
+/* Timeframe Selector */
+.timeframe-selector {
+    display: flex;
+    gap: 2px;
+    background: #1a1e29;
+    padding: 2px;
+    border-radius: 4px;
+    border: 1px solid #2a2e39;
+}
+
+.tf-btn {
+    background: transparent;
+    border: none;
+    color: #8b8e98;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+.tf-btn:hover {
+    color: #ffffff;
+    background: rgba(255,255,255,0.05);
+}
+
+.tf-btn.active {
+    color: #ffffff;
+    background: #2a2e39;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Page and Main Dashboard Grid */
+.page-container {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.dashboard-grid {
+    display: flex;
+    flex: 1;
+    gap: 16px;
+    min-height: 0; /* Important for scroll/flex child overflow */
+}
+
+.charts-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.sentiment-column {
+    width: 320px;
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Reusable Panel Styles */
+.panel {
+    background-color: #131722;
+    border: 1px solid #2a2e39;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #1f2330;
+}
+
+.chart-title, .panel-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #d1d4dc;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.moon-legend {
+    display: flex;
+    gap: 16px;
+    font-size: 11px;
+    color: #8b8e98;
+    align-items: center;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.moon-icon {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.full-moon-legend {
+    background: radial-gradient(circle at 30% 30%, #fffade, #e6b350);
+    box-shadow: 0 0 6px rgba(230, 179, 80, 0.4);
+}
+
+.ns-moon-legend {
+    background: transparent;
+    border: 1px solid #8b8e98;
+}
+
+.new-moon-legend {
+    background: #0b0e14;
+    border: 1px solid #e6b350;
+}
+
+.info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #8b8e98;
+    border-radius: 50%;
+    font-size: 10px;
+    color: #8b8e98;
+    cursor: pointer;
+}
+
+/* Specific Panels */
+.main-chart-panel {
+    flex: 2; /* takes more vertical space */
+}
+
+.backtesting-panel {
+    flex: 1; /* takes less vertical space */
+}
+
+.sentiment-panel {
+    flex: 1;
+    padding: 0;
+}
+
+.chart-container {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+}
+
+.main-chart-panel .chart-container {
+    min-height: 400px;
+}
+
+/* Sentiment Panel Internals - Restored Gauge */
+.gauge-section {
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    background: radial-gradient(circle at center, rgba(230, 179, 80, 0.05) 0%, transparent 70%);
+}
+
+.gauge-container {
+    position: relative;
+    width: 240px;
+    height: 120px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.gauge-outer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 270deg,
+        #ff3b30 0deg,      /* Bearish Red */
+        #ff9500 45deg,
+        #e6b350 90deg,     /* Neutral Gold */
+        #34c759 135deg,
+        #00ff88 180deg    /* Bullish Green */
+    );
+    clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+    opacity: 0.8;
+}
+
+.gauge-inner {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: #131722;
+    z-index: 1;
+}
+
+.gauge-needle {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    height: 90px;
+    background: #ffffff;
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(-90deg); /* Start at Bearish */
+    z-index: 10;
+    box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.needle-pivot {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    background: #ffffff;
+    border-radius: 50%;
+    z-index: 11;
+    box-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+.gauge-labels {
+    position: absolute;
+    bottom: 5px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 5px;
+    z-index: 20;
+}
+
+.bear-label, .bull-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.bear-label { color: #ff3b30; }
+.bull-label { color: #00ff88; }
+
+
+/* ASTROCHART Toggle Styles */
+.astro-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    margin-right: 15px;
+}
+
+.astro-toggle span {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e6b350;
+    letter-spacing: 0.5px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 18px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #2a2e39;
+    transition: .4s;
+    border-radius: 20px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 12px;
+    width: 12px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #8b8e98;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #e6b350;
+}
+
+input:checked + .slider:before {
+    transform: translateX(16px);
+    background-color: #ffffff;
+}
+
+
+.sentiment-divider {
+    height: 1px;
+    background: #1f2330;
+    margin: 0 20px;
+}
+
+.signal-section {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.neon-icon {
+    width: 80px;
+    height: 50px;
+    margin-bottom: 16px;
+}
+
+.signal-title {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.bullish-text {
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+}
+
+.bearish-text {
+    color: #ff3b30;
+    text-shadow: 0 0 10px rgba(255, 59, 48, 0.4);
+}
+
+.signal-desc {
+    margin-top: 12px;
+    font-size: 11px;
+    color: #8b8e98;
+    line-height: 1.5;
+}
+
+/* Fix for icons */
+.bull-icon svg {
+    filter: drop-shadow(0 0 8px rgba(0, 255, 136, 0.6));
+}
+
+.bear-icon svg {
+    filter: drop-shadow(0 0 8px rgba(255, 59, 48, 0.6));
+}
+
+/* Custom Overlays for Moons in chart */
+.custom-moon-marker {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%); /* Center it on the point */
+    z-index: 10;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.moon-full {
+    background: radial-gradient(circle at 30% 30%, #fffade 0%, #e6b350 70%, #8b6b21 100%);
+    box-shadow: 0 0 15px rgba(230, 179, 80, 0.6), inset 0 0 5px rgba(255,255,255,0.5);
+}
+
+.moon-half {
+    background: linear-gradient(90deg, #131722 50%, #e6b350 50%);
+    border: 1px solid #4a4e5a;
+}
+
+.moon-new {
+    background: #0b0e14;
+    border: 1px solid #e6b350;
+    box-shadow: inset 0 0 10px rgba(230, 179, 80, 0.2);
+}
+
+/* Event Labels above candles */
+.event-label {
+    position: absolute;
+    color: #b2b5be;
+    font-size: 9px;
+    font-weight: 600;
+    background: #1a1e29;
+    padding: 2px 6px;
+    border-radius: 2px;
+    border: 1px solid #2a2e39;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    z-index: 10;
+}
