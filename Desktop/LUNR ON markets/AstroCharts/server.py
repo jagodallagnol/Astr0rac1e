@@ -4,6 +4,11 @@ import urllib.request
 from urllib.error import HTTPError
 import json
 import ssl
+import mimetypes
+
+# Explicitly ensure .js is served as application/javascript in case the host OS /etc/mime.types is missing
+if not mimetypes.inited: mimetypes.init()
+mimetypes.add_type('application/javascript', '.js')
 
 ssl._create_default_https_context = ssl._create_unverified_context
 

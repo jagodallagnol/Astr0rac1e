@@ -681,3 +681,17 @@
 127.0.0.1 - - [21/Mar/2026 19:29:28] "GET /js/backtesting.js?v=4 HTTP/1.1" 200 -
 127.0.0.1 - - [21/Mar/2026 19:29:28] "GET /js/api.js?v=4 HTTP/1.1" 200 -
 127.0.0.1 - - [21/Mar/2026 19:29:28] "GET /app.js?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Mar/2026 19:37:13] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Mar/2026 19:37:14] "GET /style.css?v=3 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Mar/2026 19:37:14] "GET /assets/logo.png HTTP/1.1" 200 -
+127.0.0.1 - - [21/Mar/2026 19:37:14] "GET /js/astromath.js?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Mar/2026 19:37:14] "GET /js/aspects.js?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Mar/2026 19:37:14] "GET /js/wheel.js?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Mar/2026 19:37:14] "GET /js/events.js?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Mar/2026 19:37:14] "GET /js/heatmap-volatility.js?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Mar/2026 19:37:14] "GET /js/orb-dynamic.js?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Mar/2026 19:37:14] "GET /js/declination-oscillator.js?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Mar/2026 19:37:14] "GET /js/market-cycles.js?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Mar/2026 19:37:14] "GET /js/backtesting.js?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Mar/2026 19:37:14] "GET /js/api.js?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Mar/2026 19:37:14] "GET /app.js?v=4 HTTP/1.1" 200 -

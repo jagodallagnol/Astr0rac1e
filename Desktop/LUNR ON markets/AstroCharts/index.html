@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,14 +8,33 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <!-- Charting Library -->
-    <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js?v=3"></script>
+    <script
+        src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js?v=3"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js?v=3"></script>
     <!-- Styles -->
     <link rel="stylesheet" href="style.css?v=3">
 </head>
+
 <body>
+
+    <!-- Info Modal Popup -->
+    <div id="infoModal"
+        style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.75); backdrop-filter:blur(4px); align-items:center; justify-content:center; animation: fadeIn 0.2s ease;">
+        <div
+            style="background:#131722; border:1px solid #2a2e39; border-radius:12px; padding:28px 32px; max-width:540px; width:90%; position:relative; box-shadow: 0 20px 60px rgba(0,0,0,0.7);">
+            <button onclick="document.getElementById('infoModal').style.display='none'"
+                style="position:absolute; top:12px; right:16px; background:transparent; border:none; color:#8b8e98; font-size:22px; cursor:pointer; line-height:1;">&times;</button>
+            <div id="infoModalTitle"
+                style="font-family:'Inter',sans-serif; font-size:14px; font-weight:700; color:#e6b350; text-transform:uppercase; letter-spacing:1px; margin-bottom:16px;">
+            </div>
+            <div id="infoModalContent"
+                style="font-family:'Inter',sans-serif; font-size:12px; color:#b2b5be; line-height:1.8;"></div>
+        </div>
+    </div>
     <div class="app-container">
         <!-- Navigation Bar -->
         <nav class="navbar">
@@ -23,14 +43,15 @@
                     <img src="assets/logo.png" alt="AstroCharts Logo" class="logo-icon">
                 </div>
             </div>
-            
+
             <div class="navbar-center">
                 <ul class="nav-tabs">
-                <li class="nav-tab active" data-tab="dashboard-page">DASHBOARD</li>
-                <li class="nav-tab" data-tab="market-cycles-page">MARKET CYCLES</li>
-                <li class="nav-tab" data-tab="astro-calendar-page">ASTRO CALENDAR</li>
-                <li class="nav-tab" style="opacity:0.5; cursor:not-allowed;">DAPP WALLET <span class="coming-soon">(COMING SOON)</span></li>
-            </ul>
+                    <li class="nav-tab active" data-tab="dashboard-page">DASHBOARD</li>
+                    <li class="nav-tab" data-tab="market-cycles-page">MARKET CYCLES</li>
+                    <li class="nav-tab" data-tab="astro-calendar-page">ASTRO CALENDAR</li>
+                    <li class="nav-tab" style="opacity:0.5; cursor:not-allowed;">DAPP WALLET <span
+                            class="coming-soon">(COMING SOON)</span></li>
+                </ul>
             </div>
 
             <div class="navbar-right">
@@ -41,108 +62,126 @@
         <!-- DASHBOARD PAGE -->
         <div id="dashboard-page" class="page-container active">
             <div class="dashboard-grid">
-            
-            <!-- Left Column: Charts -->
-            <div class="charts-column">
-                
-                <!-- Main Chart Panel -->
-                <div class="panel main-chart-panel">
-                    <div class="panel-header">
-                        <div class="chart-title" style="display:flex; align-items:center; position: relative;">
-                            <select id="cryptoSelect" style="background:transparent; color:#fff; border:none; font-size:18px; font-weight:700; font-family:'Inter',sans-serif; cursor:pointer; outline:none; -webkit-appearance:none; padding-right: 24px; z-index: 2;">
-                                <option value="BTCUSDT">BTC/USDT</option>
-                                <option value="ETHUSDT">ETH/USDT</option>
-                                <option value="SOLUSDT">SOL/USDT</option>
-                                <option value="BNBUSDT">BNB/USDT</option>
-                                <option value="XRPUSDT">XRP/USDT</option>
-                                <option value="ADAUSDT">ADA/USDT</option>
-                                <option value="DOGEUSDT">DOGE/USDT</option>
-                                <option value="AVAXUSDT">AVAX/USDT</option>
-                                <option value="LINKUSDT">LINK/USDT</option>
-                                <option value="DOTUSDT">DOT/USDT</option>
-                            </select>
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; right: 0; opacity:0.5; pointer-events: none;"><path d="M6 9l6 6 6-6"/></svg>
-                        </div>
-                        <div style="display: flex; align-items: center;">
-                            <label class="astro-toggle">
-                                <span>ASTROCHART</span>
-                                <div class="switch">
-                                    <input type="checkbox" id="astroToggle" checked>
-                                    <span class="slider"></span>
+
+                <!-- Left Column: Charts -->
+                <div class="charts-column">
+
+                    <!-- Main Chart Panel -->
+                    <div class="panel main-chart-panel">
+                        <div class="panel-header">
+                            <div class="chart-title" style="display:flex; align-items:center; position: relative;">
+                                <select id="cryptoSelect"
+                                    style="background:transparent; color:#fff; border:none; font-size:18px; font-weight:700; font-family:'Inter',sans-serif; cursor:pointer; outline:none; -webkit-appearance:none; padding-right: 24px; z-index: 2;">
+                                    <option value="BTCUSDT">BTC/USDT</option>
+                                    <option value="ETHUSDT">ETH/USDT</option>
+                                    <option value="SOLUSDT">SOL/USDT</option>
+                                    <option value="BNBUSDT">BNB/USDT</option>
+                                    <option value="XRPUSDT">XRP/USDT</option>
+                                    <option value="ADAUSDT">ADA/USDT</option>
+                                    <option value="DOGEUSDT">DOGE/USDT</option>
+                                    <option value="AVAXUSDT">AVAX/USDT</option>
+                                    <option value="LINKUSDT">LINK/USDT</option>
+                                    <option value="DOTUSDT">DOT/USDT</option>
+                                </select>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2"
+                                    style="position: absolute; right: 0; opacity:0.5; pointer-events: none;">
+                                    <path d="M6 9l6 6 6-6" />
+                                </svg>
+                            </div>
+                            <div style="display: flex; align-items: center;">
+                                <label class="astro-toggle">
+                                    <span>ASTROCHART</span>
+                                    <div class="switch">
+                                        <input type="checkbox" id="astroToggle" checked>
+                                        <span class="slider"></span>
+                                    </div>
+                                </label>
+                                <div class="timeframe-selector" id="timeframeSelector">
+                                    <button class="tf-btn" data-tf="1m">1m</button>
+                                    <button class="tf-btn" data-tf="3m">3m</button>
+                                    <button class="tf-btn" data-tf="5m">5m</button>
+                                    <button class="tf-btn" data-tf="15m">15m</button>
+                                    <button class="tf-btn" data-tf="30m">30m</button>
+                                    <button class="tf-btn" data-tf="1h">1h</button>
+                                    <button class="tf-btn" data-tf="2h">2h</button>
+                                    <button class="tf-btn" data-tf="4h">4h</button>
+                                    <button class="tf-btn" data-tf="6h">6h</button>
+                                    <button class="tf-btn" data-tf="8h">8h</button>
+                                    <button class="tf-btn" data-tf="12h">12h</button>
+                                    <button class="tf-btn active" data-tf="1d">1d</button>
+                                    <button class="tf-btn" data-tf="1w">1w</button>
+                                    <button class="tf-btn" data-tf="1M">1M</button>
                                 </div>
-                            </label>
-                            <div class="timeframe-selector" id="timeframeSelector">
-                                <button class="tf-btn" data-tf="1m">1m</button>
-                                <button class="tf-btn" data-tf="3m">3m</button>
-                                <button class="tf-btn" data-tf="5m">5m</button>
-                                <button class="tf-btn" data-tf="15m">15m</button>
-                                <button class="tf-btn" data-tf="30m">30m</button>
-                                <button class="tf-btn" data-tf="1h">1h</button>
-                                <button class="tf-btn" data-tf="2h">2h</button>
-                                <button class="tf-btn" data-tf="4h">4h</button>
-                                <button class="tf-btn" data-tf="6h">6h</button>
-                                <button class="tf-btn" data-tf="8h">8h</button>
-                                <button class="tf-btn" data-tf="12h">12h</button>
-                                <button class="tf-btn active" data-tf="1d">1d</button>
-                                <button class="tf-btn" data-tf="1w">1w</button>
-                                <button class="tf-btn" data-tf="1M">1M</button>
+                            </div>
+                            <div class="moon-legend">
+                                <span class="legend-item">
+                                    <div class="moon-icon full-moon-legend"></div> FULL
+                                </span>
+                                <span class="legend-item">
+                                    <div class="moon-icon ns-moon-legend"></div> NS MOON
+                                </span>
+                                <span class="legend-item">
+                                    <div class="moon-icon new-moon-legend"></div> NEW
+                                </span>
                             </div>
                         </div>
-                        <div class="moon-legend">
-                            <span class="legend-item"><div class="moon-icon full-moon-legend"></div> FULL</span>
-                            <span class="legend-item"><div class="moon-icon ns-moon-legend"></div> NS MOON</span>
-                            <span class="legend-item"><div class="moon-icon new-moon-legend"></div> NEW</span>
-                        </div>
+                        <div class="chart-container" id="mainChart"></div>
                     </div>
-                    <div class="chart-container" id="mainChart"></div>
+
+                    <!-- Backtesting Chart Panel -->
+                    <div class="panel backtesting-panel">
+                        <div class="panel-header">
+                            <div class="panel-title">BACKTESTING ASTRO</div>
+                            <div class="info-icon" id="info-backtesting-astro"
+                                onclick="showInfoModal('BACKTESTING ASTRO', '<b>What is this?</b><br>This area chart shows the historical price of the selected cryptocurrency overlaid with astrological event markers.<br><br><b>How to read it:</b><ul style=\'margin:8px 0 0 16px; padding:0; line-height:2;\'><li><b style=\'color:#e6b350;\'>Gold circles</b> = High-energy cosmic events (eclipses, supermoons, major conjunctions)</li><li><b style=\'color:#8b8e98;\'>Grey circles</b> = Standard moon phase events</li><li>Study how the price moved <b>after</b> each event to spot repeating patterns</li></ul>')"
+                                style="cursor:pointer;">i</div>
+                        </div>
+                        <div class="chart-container" id="backtestChart"></div>
+                    </div>
+
                 </div>
 
-                <!-- Backtesting Chart Panel -->
-                <div class="panel backtesting-panel">
-                    <div class="panel-header">
-                        <div class="panel-title">BACKTESTING ASTRO</div>
-                        <div class="info-icon">i</div>
-                    </div>
-                    <div class="chart-container" id="backtestChart"></div>
-                </div>
+                <!-- Right Column: Sentiment Analysis -->
+                <div class="sentiment-column">
+                    <div class="panel sentiment-panel">
+                        <div class="panel-header">
+                            <div class="panel-title">ASTRO SENTIMENT SCORE</div>
+                            <div class="info-icon">i</div>
+                        </div>
+                        <!-- Restored Sentiment Gauge Display -->
+                        <div class="gauge-section">
+                            <div class="gauge-container">
+                                <div class="gauge-outer"></div>
+                                <div class="gauge-inner"></div>
+                                <div id="sentimentNeedle" class="gauge-needle"></div>
+                                <div class="needle-pivot"></div>
+                            </div>
+                            <div class="gauge-labels">
+                                <div class="bear-label">BEARISH</div>
+                                <div class="bull-label">BULLISH</div>
+                            </div>
+                            <div id="mainSentimentText"
+                                style="margin-top:20px; font-size: 20px; font-weight: 800; color: #e6b350; text-transform: uppercase;">
+                                ANALYZING...
+                            </div>
+                        </div>
 
-            </div>
-
-            <!-- Right Column: Sentiment Analysis -->
-            <div class="sentiment-column">
-                <div class="panel sentiment-panel">
-                    <div class="panel-header">
-                        <div class="panel-title">ASTRO SENTIMENT SCORE</div>
-                        <div class="info-icon">i</div>
-                    </div>
-                    <!-- Restored Sentiment Gauge Display -->
-                    <div class="gauge-section">
-                        <div class="gauge-container">
-                            <div class="gauge-outer"></div>
-                            <div class="gauge-inner"></div>
-                            <div id="sentimentNeedle" class="gauge-needle"></div>
-                            <div class="needle-pivot"></div>
-                        </div>
-                        <div class="gauge-labels">
-                            <div class="bear-label">BEARISH</div>
-                            <div class="bull-label">BULLISH</div>
-                        </div>
-                        <div id="mainSentimentText" style="margin-top:20px; font-size: 20px; font-weight: 800; color: #e6b350; text-transform: uppercase;">
-                            ANALYZING...
-                        </div>
-                    </div>
-                        
                         <div class="sentiment-divider" style="width: 100%; margin: 15px 0;"></div>
 
-                        <div id="sentiment-signal" class="signal-section" style="text-align: center; padding-top: 10px;">
-                            <div style="color: #00ff88; font-size: 14px; font-weight: 600; margin-bottom: 8px;">BULLISH DRIVERS:</div>
-                            <div style="font-size: 12px; color: #b2b5be;">HIGH ENERGY CONJUNCTIONS & DIRECT PLANETARY MOTION</div>
+                        <div id="sentiment-signal" class="signal-section"
+                            style="text-align: center; padding-top: 10px;">
+                            <div style="color: #00ff88; font-size: 14px; font-weight: 600; margin-bottom: 8px;">BULLISH
+                                DRIVERS:</div>
+                            <div style="font-size: 12px; color: #b2b5be;">HIGH ENERGY CONJUNCTIONS & DIRECT PLANETARY
+                                MOTION</div>
                         </div>
 
                         <div class="sentiment-divider" style="width: 100%; margin: 20px 0;"></div>
 
                         <div class="signal-section" style="text-align: center;">
-                            <div style="color: #ff3b30; font-size: 14px; font-weight: 600; margin-bottom: 8px;">BEARISH CONCERNS:</div>
+                            <div style="color: #ff3b30; font-size: 14px; font-weight: 600; margin-bottom: 8px;">BEARISH
+                                CONCERNS:</div>
                             <div style="font-size: 12px; color: #b2b5be;">RETROGRADE ASPECTS & LUNAR SQUARE PLUTO</div>
                         </div>
                     </div>
@@ -151,9 +190,10 @@
         </div> <!-- /dashboard-page -->
 
         <!-- MARKET CYCLES PAGE -->
-        <div id="market-cycles-page" class="page-container" style="display:none; padding:16px; overflow-y:auto; flex-direction:column;">
+        <div id="market-cycles-page" class="page-container"
+            style="display:none; padding:16px; overflow-y:auto; flex-direction:column;">
             <div style="display:grid; grid-template-columns: 1fr; gap:16px; width:100%;">
-                
+
                 <!-- Planetary Declination Oscillator -->
                 <div class="panel wide">
                     <div class="panel-header">
@@ -168,14 +208,20 @@
                     <div class="panel">
                         <div class="panel-header">
                             <div class="phtitle">ASTRO-VOLATILITY HEATMAP</div>
+                            <div class="info-icon"
+                                onclick="showInfoModal('ASTRO-VOLATILITY HEATMAP', '<b>What is this?</b><br>This heatmap shows which days of the month have historically had <b>higher price volatility</b> for the selected asset.<br><br><b>How to read it:</b><ul style=\'margin:8px 0 0 16px; padding:0; line-height:2;\'><li><b style=\'color:#ff3b30;\'>Red/Orange</b> = Very high volatility days — expect bigger price swings</li><li><b style=\'color:#e6b350;\'>Yellow</b> = Medium volatility — standard conditions</li><li><b style=\'color:#00ff88;\'>Green</b> = Calm days — smaller movements, lower risk</li></ul>The ATR (Average True Range) value below each day quantifies the average candle size in price units.')"
+                                style="cursor:pointer;">i</div>
                         </div>
                         <div id="heatmap-panel" class="pc" style="min-height: 300px;"></div>
                     </div>
-                    
+
                     <!-- Dynamic Orbs -->
                     <div class="panel">
                         <div class="panel-header">
                             <div class="phtitle">DYNAMIC ORB INFLUENCE</div>
+                            <div class="info-icon"
+                                onclick="showInfoModal('DYNAMIC ORB INFLUENCE', '<b>What is this?</b><br>This shows the current active <b>planetary aspects</b> and their orb (how close they are to exact alignment).<br><br><b>Key Terms:</b><ul style=\'margin:8px 0 0 16px; padding:0; line-height:2;\'><li><b>Orb</b> = Angular distance from exact — closer to 0° = stronger effect</li><li><b>Conjunction (0°)</b> = Planets aligned — amplified energy</li><li><b>Trine (120°)</b> = Harmonious, flowing energy — often bullish</li><li><b>Sextile (60°)</b> = Opportunity aspects — mildly positive</li><li><b>Square (90°)</b> = Tension, conflict — often bearish or volatile</li><li><b>Opposition (180°)</b> = Polarizing energy — market reversals common</li></ul>')"
+                                style="cursor:pointer;">i</div>
                         </div>
                         <div id="orbs-panel" class="pc" style="min-height: 300px;"></div>
                     </div>
@@ -184,8 +230,12 @@
                     <div class="panel">
                         <div class="panel-header">
                             <div class="phtitle">ASTRO BACKTESTING REPORT</div>
+                            <div class="info-icon"
+                                onclick="showInfoModal('ASTRO BACKTESTING REPORT', '<b>What is this?</b><br>This table correlates historical <b>planetary aspects</b> with actual cryptocurrency price changes. Each row shows how the price performed during and after a specific cosmic alignment.<br><br><b>How to read the columns:</b><ul style=\'margin:8px 0 0 16px; padding:0; line-height:2;\'><li><b>Count</b> — How many times this aspect occurred in historical data</li><li><b style=\'color:#00ff88;\'>Win Rate %</b> — % of times price closed <i>higher</i> after this event</li><li><b>Avg Return %</b> — Average price change after the event</li><li><b style=\'color:#00ff88;\'>Max Gain %</b> — Best historical outcome</li><li><b style=\'color:#ff3b30;\'>Max Loss %</b> — Worst historical outcome</li><li><b>Std Dev</b> — Consistency of the signal (lower = more reliable)</li></ul><div style=\'margin-top:12px; padding:10px; background:rgba(230,179,80,0.1); border-left:3px solid #e6b350; border-radius:4px;\'>Win Rate &gt; 60% = Historically bullish aspect. Win Rate &lt; 40% = Historically bearish.</div>')"
+                                style="cursor:pointer;">i</div>
                         </div>
-                        <div id="backtesting-table-panel" class="pc" style="min-height: 300px; padding: 16px; overflow-y: auto;"></div>
+                        <div id="backtesting-table-panel" class="pc"
+                            style="min-height: 300px; padding: 16px; overflow-y: auto;"></div>
                     </div>
 
                     <!-- NEW: Major Cosmic Events Timeline -->
@@ -194,8 +244,10 @@
                             <div class="phtitle">MAJOR COSMIC EVENTS</div>
                             <div class="phbadge bgblue">HISTORICAL</div>
                         </div>
-                        <div id="cosmic-events-timeline" style="flex:1; overflow-y:auto; padding:16px; min-height: 300px;">
-                            <div style="color:#8b8e98; text-align:center; padding:20px;">No historical events loaded.</div>
+                        <div id="cosmic-events-timeline"
+                            style="flex:1; overflow-y:auto; padding:16px; min-height: 300px;">
+                            <div style="color:#8b8e98; text-align:center; padding:20px;">No historical events loaded.
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -206,15 +258,19 @@
         <!-- ASTRO CALENDAR PAGE -->
         <div id="astro-calendar-page" class="page-container" style="display:none;">
             <div class="dashboard-grid">
-                
+
                 <div class="charts-column">
                     <!-- Lunar Cycle Timeline -->
                     <div class="panel">
                         <div class="panel-header">
                             <div class="phtitle">LUNAR CYCLE TIMELINE</div>
-                            <div class="phbadge auto" style="font-size:10px; color:#b2b5be; border:1px solid #4a4e5a; padding:2px 6px; border-radius:3px;">UPCOMING PHASES</div>
+                            <div class="phbadge auto"
+                                style="font-size:10px; color:#b2b5be; border:1px solid #4a4e5a; padding:2px 6px; border-radius:3px;">
+                                UPCOMING PHASES</div>
                         </div>
-                        <div class="pc" id="moonTimeline" style="height:140px; position:relative; background:rgba(0,0,0,0.2); border-radius:4px; overflow-x:auto;"></div>
+                        <div class="pc" id="moonTimeline"
+                            style="height:140px; position:relative; background:rgba(0,0,0,0.2); border-radius:4px; overflow-x:auto;">
+                        </div>
                     </div>
 
                     <div style="display:flex; gap:16px;">
@@ -222,9 +278,13 @@
                         <div class="panel" style="flex:1;">
                             <div class="panel-header">
                                 <div class="phtitle">LUNAR ORACLE</div>
-                                <div class="phbadge live" style="font-size:10px; color:#00ff88; border:1px solid #00ff88; padding:2px 6px; border-radius:3px;">LIVE PHASE</div>
+                                <div class="phbadge live"
+                                    style="font-size:10px; color:#00ff88; border:1px solid #00ff88; padding:2px 6px; border-radius:3px;">
+                                    LIVE PHASE</div>
                             </div>
-                            <div class="phdesc" style="padding:0 12px; font-size:10px; color:#8b8e98; margin-bottom:8px;">The Moon controls cycles, sentiment padding and emotional tides.</div>
+                            <div class="phdesc"
+                                style="padding:0 12px; font-size:10px; color:#8b8e98; margin-bottom:8px;">The Moon
+                                controls cycles, sentiment padding and emotional tides.</div>
                             <div class="pc" id="moonpanel" style="padding: 16px;"></div>
                         </div>
 
@@ -234,8 +294,10 @@
                                 <div class="phtitle">ASTROLOGICAL WHEEL</div>
                                 <div class="phbadge bgblue">REAL-TIME</div>
                             </div>
-                            <div class="pc" style="display:flex; justify-content:center; align-items:center; padding:10px;">
-                                <canvas id="wheel" width="420" height="420" style="max-width:100%; height:auto;"></canvas>
+                            <div class="pc"
+                                style="display:flex; justify-content:center; align-items:center; padding:10px;">
+                                <canvas id="wheel" width="420" height="420"
+                                    style="max-width:100%; height:auto;"></canvas>
                             </div>
                         </div>
                     </div>
@@ -245,7 +307,9 @@
                 <div class="panel sentiment-column">
                     <div class="panel-header">
                         <div class="phtitle">UPCOMING COSMIC EVENTS</div>
-                        <div class="phbadge auto" style="font-size:10px; color:#b2b5be; border:1px solid #4a4e5a; padding:2px 6px; border-radius:3px;">NEXT 30 DAYS</div>
+                        <div class="phbadge auto"
+                            style="font-size:10px; color:#b2b5be; border:1px solid #4a4e5a; padding:2px 6px; border-radius:3px;">
+                            NEXT 30 DAYS</div>
                     </div>
                     <div class="pc" id="eventspanel" style="padding:16px; overflow-y:auto; flex:1;">
                         <!-- Events populated by JS -->
@@ -258,7 +322,7 @@
     <!-- Logic Scripts -->
     <script>
         // Global dummy I18n to prevent errors in copied scripts if localization is missing
-        window.I18n = window.I18n || { t: function(key) { return null; } };
+        window.I18n = window.I18n || { t: function (key) { return null; } };
     </script>
     <script src="js/astromath.js?v=4"></script>
     <script src="js/aspects.js?v=4"></script>
@@ -272,4 +336,5 @@
     <script src="js/api.js?v=4"></script>
     <script src="app.js?v=4"></script>
 </body>
+
 </html>

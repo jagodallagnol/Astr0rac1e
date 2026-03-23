@@ -214,8 +214,9 @@ const MarketCycles = (() => {
         const container = document.getElementById(containerId);
         if (!container) return;
 
-        if (!window.Backtesting || !window.Backtesting.generateCorrelationReport || !aspectsCache) {
-             container.innerHTML = '<div style="padding:20px; color:#8b8e98; text-align:center;">Backtesting resolving...</div>';
+        const BT = (typeof window.Backtesting !== 'undefined') ? window.Backtesting : (typeof Backtesting !== 'undefined' ? Backtesting : null);
+        if (!BT || !BT.generateCorrelationReport || !aspectsCache) {
+             container.innerHTML = '<div style="padding:20px; color:#8b8e98; text-align:center;">Loading backtesting data...</div>';
              return;
         }
 
@@ -246,7 +247,7 @@ const MarketCycles = (() => {
             }
         }));
 
-        const report = window.Backtesting.generateCorrelationReport(
+        const report = BT.generateCorrelationReport(
             aspectsWithPredicates.map(asp => ({
                 name: asp.name,
                 predicateFn: asp.predicateFn

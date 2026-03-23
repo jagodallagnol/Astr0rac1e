@@ -3,6 +3,28 @@
 // ============================================
 console.log("APP.JS LOADED AND RUNNING");
 
+// ============================================
+// Info Modal Function
+// ============================================
+window.showInfoModal = function(title, content) {
+    const modal = document.getElementById('infoModal');
+    const titleEl = document.getElementById('infoModalTitle');
+    const contentEl = document.getElementById('infoModalContent');
+    if (!modal || !titleEl || !contentEl) return;
+    titleEl.textContent = title;
+    contentEl.innerHTML = content;
+    modal.style.display = 'flex';
+};
+
+// Close modal on backdrop click
+document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('infoModal');
+    if (modal) {
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+    }
+});
+
+
 // Initialize Main Chart
 try {
 const chartContainer = document.getElementById('mainChart');
@@ -143,6 +165,8 @@ const backtestChart = LightweightCharts.createChart(backtestContainer, {
     timeScale: {
         borderColor: 'rgba(42, 46, 57, 0.5)',
         rightOffset: 5,
+        timeVisible: true,
+        secondsVisible: false,
     },
     handleScroll: true,
     handleScale: true
@@ -177,6 +201,15 @@ async function loadDataAndAstrology(symbol = 'BTCUSDT', interval = '1d') {
         // For the main chart we use 1000 candles, for backtesting we'll use more
         const klines = await API.getBinanceKlines(symbol, interval, 1000);
         window.lastKlines = klines;
+        
+        // Update chart time axis settings based on timeframe
+        const isIntraday = ['1m','3m','5m','15m','30m','1h','2h','4h','6h','8h','12h'].includes(interval);
+        chart.applyOptions({
+            timeScale: {
+                timeVisible: isIntraday,
+                secondsVisible: ['1m','3m','5m'].includes(interval),
+            }
+        });
         
         // 2. Fetch Deep Data for Backtesting (e.g. 3000 candles)
         const deepKlines = await API.getBinanceHistoricalDeep(symbol, interval, 3);
